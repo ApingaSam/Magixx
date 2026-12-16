@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+
+[node name="LieuColline" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "nexus"
+titre = "Lieu 3"
+couleur_fond = Color(0.882, 0.922, 0.796, 1)
+dialogue_arrivee = "nexus_arrivee"
+minijeu_scene = ""
+minijeu_nom = ""
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 540)
+
+[node name="Retour" parent="." instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisColline"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="EntiteNexus" parent="." instance=ExtResource("3")]
+position = Vector2(640, 360)
+nom_affiche = "Entité du Nexus"
+dialogue_id = "nexus_entite"
+dialogue_apres = "nexus_entite_fin"
+drapeau_apres = "fin_jeu"
+couleur = Color(0.478, 0.306, 0.671, 1)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 540)

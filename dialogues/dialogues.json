@@ -1,0 +1,101 @@
+{
+  "carte_intro": {
+    "nom": "Carte",
+    "lignes": [
+      "Le lieu 1 est accessible.",
+      "Le lieu 2 attend le bâton magique.",
+      "Le lieu 3 est verrouillé jusqu'à la victoire sur le gardien."
+    ]
+  },
+  "carte_runeforger": {
+    "nom": "Runeforger",
+    "lignes": [
+      "Une pierre magique doit être accordée à trois runes.",
+      "Observe la séquence proposée, puis reproduis-la avec les touches 1, 2 et 3."
+    ]
+  },
+  "carte_runeforger_apres": {
+    "nom": "Runeforger",
+    "lignes": [
+      "Ton bâton magique est terminé.",
+      "Le lieu 2 devrait accepter ton passage."
+    ],
+    "donne_objet": "Bâton magique"
+  },
+  "asteria_arrivee": {
+    "nom": "Entité mystérieuse",
+    "lignes": [
+      "Tu as été aspiré dans ce monde lorsque tu as lancé le jeu.",
+      "L'univers est dysfonctionnel : retrouve l'artefact du Nexus.",
+      "Commence auprès de la réceptionniste du lieu 1."
+    ]
+  },
+  "asteria_receptionniste": {
+    "nom": "Réceptionniste",
+    "lignes": [
+      "Bienvenue, aventurier. La Guilde peut t'aider.",
+      "Le Runeforger t'attend maintenant sur la carte.",
+      "Utilise sa borne Runeforging pour fabriquer ton bâton."
+    ],
+    "pose_drapeau": "a_parle_receptionniste"
+  },
+  "asteria_receptionniste_apres": {
+    "nom": "Réceptionniste",
+    "lignes": [
+      "Le bâton est prêt. La route vers le lieu 2 est maintenant ouverte.",
+      "Rejoins la carte, puis entre dans le lieu 2."
+    ]
+  },
+  "asteria_mysterieux": {
+    "nom": "Joueur mystérieux",
+    "lignes": [
+      "Le gardien de la forêt protège l'artefact.",
+      "Il n'est pas assez fort contre les cristaux.",
+      "Dans le combat Match-3, échange les cristaux adjacents pour faire des alignements."
+    ]
+  },
+  "foret_arrivee": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Les arbres murmurent autour d'un gardien corrompu.",
+      "Approche-toi de lui et utilise la borne « Combattre »."
+    ]
+  },
+  "foret_gardien": {
+    "nom": "Gardien corrompu",
+    "lignes": [
+      "Tu ne passeras pas tant que l'artefact me nourrit.",
+      "Vaincs-moi dans le combat Match-3."
+    ]
+  },
+  "foret_gardien_apres": {
+    "nom": "Gardien vaincu",
+    "lignes": [
+      "Le chemin du Nexus est enfin dégagé.",
+      "Va vers la carte pour rejoindre le Sanctuaire."
+    ]
+  },
+  "nexus_arrivee": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Les colonnes du sanctuaire vibrent autour du portail.",
+      "Approche-toi de l'entité pour restaurer le Nexus."
+    ]
+  },
+  "nexus_entite": {
+    "nom": "Entité du Nexus",
+    "lignes": [
+      "Tu as retrouvé le bâton et vaincu le gardien.",
+      "L'artefact est à nouveau stable.",
+      "Tu peux désormais quitter ce monde corrompu."
+    ],
+    "pose_drapeau": "fin_jeu"
+  },
+  "nexus_entite_fin": {
+    "nom": "Entité du Nexus",
+    "lignes": [
+      "Ton chemin est accompli.",
+      "Le Nexus veille désormais sur ton retour."
+    ]
+  }
+}
