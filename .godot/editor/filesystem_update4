@@ -1,0 +1,16 @@
+res://scripts/art.gd
+res://scripts/carte.gd
+res://scripts/dialogue.gd
+res://scripts/epilogue.gd
+res://scripts/game_state.gd
+res://scripts/lieu.gd
+res://scripts/lieu_forge.gd
+res://scripts/lieu_grotte.gd
+res://scripts/lieu_guilde.gd
+res://scripts/minijeu.gd
+res://scripts/mj_cristal.gd
+res://scripts/mj_duel.gd
+res://scripts/mj_forge.gd
+res://scripts/mj_gardien.gd
+res://scripts/prologue.gd
+res://scripts/titre.gd
