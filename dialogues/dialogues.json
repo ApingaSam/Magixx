@@ -1,101 +1,394 @@
 {
-  "carte_intro": {
-    "nom": "Carte",
-    "lignes": [
-      "Le lieu 1 est accessible.",
-      "Le lieu 2 attend le bâton magique.",
-      "Le lieu 3 est verrouillé jusqu'à la victoire sur le gardien."
-    ]
+ "connexion": [
+  {
+   "qui": "Arnaut",
+   "texte": "Un casque de brocante qui s'allume encore ? Voyons ça."
   },
-  "carte_runeforger": {
-    "nom": "Runeforger",
-    "lignes": [
-      "Une pierre magique doit être accordée à trois runes.",
-      "Observe la séquence proposée, puis reproduis-la avec les touches 1, 2 et 3."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Un visiteur… Le premier depuis trois ans."
   },
-  "carte_runeforger_apres": {
-    "nom": "Runeforger",
-    "lignes": [
-      "Ton bâton magique est terminé.",
-      "Le lieu 2 devrait accepter ton passage."
-    ],
-    "donne_objet": "Bâton magique"
+  {
+   "qui": "Arnaut",
+   "texte": "Tout est blanc. Qui parle ?"
   },
-  "asteria_arrivee": {
-    "nom": "Entité mystérieuse",
-    "lignes": [
-      "Tu as été aspiré dans ce monde lorsque tu as lancé le jeu.",
-      "L'univers est dysfonctionnel : retrouve l'artefact du Nexus.",
-      "Commence auprès de la réceptionniste du lieu 1."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Apinga, administratrice d'Aetheria. Bienvenue à l'Orée."
   },
-  "asteria_receptionniste": {
-    "nom": "Réceptionniste",
-    "lignes": [
-      "Bienvenue, aventurier. La Guilde peut t'aider.",
-      "Le Runeforger t'attend maintenant sur la carte.",
-      "Utilise sa borne Runeforging pour fabriquer ton bâton."
-    ],
-    "pose_drapeau": "a_parle_receptionniste"
+  {
+   "qui": "Arnaut",
+   "texte": "Aetheria ? C'est quoi, exactement ?"
   },
-  "asteria_receptionniste_apres": {
-    "nom": "Réceptionniste",
-    "lignes": [
-      "Le bâton est prêt. La route vers le lieu 2 est maintenant ouverte.",
-      "Rejoins la carte, puis entre dans le lieu 2."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Un monde de magie, né pour offrir une seconde vie."
   },
-  "asteria_mysterieux": {
-    "nom": "Joueur mystérieux",
-    "lignes": [
-      "Le gardien de la forêt protège l'artefact.",
-      "Il n'est pas assez fort contre les cristaux.",
-      "Dans le combat Match-3, échange les cristaux adjacents pour faire des alignements."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Des milliers d'âmes venaient y chercher l'aventure."
   },
-  "foret_arrivee": {
-    "nom": "Narrateur",
-    "lignes": [
-      "Les arbres murmurent autour d'un gardien corrompu.",
-      "Approche-toi de lui et utilise la borne « Combattre »."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Puis vint la Grande Coupure. Toutes les portes se sont fermées."
   },
-  "foret_gardien": {
-    "nom": "Gardien corrompu",
-    "lignes": [
-      "Tu ne passeras pas tant que l'artefact me nourrit.",
-      "Vaincs-moi dans le combat Match-3."
-    ]
+  {
+   "qui": "Arnaut",
+   "texte": "Fermées ? Il reste des gens à l'intérieur ?"
   },
-  "foret_gardien_apres": {
-    "nom": "Gardien vaincu",
-    "lignes": [
-      "Le chemin du Nexus est enfin dégagé.",
-      "Va vers la carte pour rejoindre le Sanctuaire."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Quelques-uns. Certains ont oublié leur vrai nom."
   },
-  "nexus_arrivee": {
-    "nom": "Narrateur",
-    "lignes": [
-      "Les colonnes du sanctuaire vibrent autour du portail.",
-      "Approche-toi de l'entité pour restaurer le Nexus."
-    ]
+  {
+   "qui": "Arnaut",
+   "texte": "Charmant. Je reviendrai demain. Menu… Déconnexion."
   },
-  "nexus_entite": {
-    "nom": "Entité du Nexus",
-    "lignes": [
-      "Tu as retrouvé le bâton et vaincu le gardien.",
-      "L'artefact est à nouveau stable.",
-      "Tu peux désormais quitter ce monde corrompu."
-    ],
-    "pose_drapeau": "fin_jeu"
+  {
+   "qui": "Arnaut",
+   "texte": "Attends. Où est le bouton ?"
   },
-  "nexus_entite_fin": {
-    "nom": "Entité du Nexus",
-    "lignes": [
-      "Ton chemin est accompli.",
-      "Le Nexus veille désormais sur ton retour."
-    ]
+  {
+   "qui": "Apinga",
+   "texte": "Il n'y en a plus. Je suis désolée."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Alors déconnecte-moi toi-même !"
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Je ne le peux pas. Même une admin a ses chaînes."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "J'ai un examen lundi ! Qu'est-ce que je fais ?"
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Va à la guilde. Tout le savoir d'Aetheria y est réuni."
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Il pourra t'être utile. Je t'ouvre le passage."
   }
+ ],
+ "inscription_avant": [
+  {
+   "qui": "Apinga",
+   "texte": "Voici la guilde. Sans inscription, personne ne t'écoutera."
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Le cristal va lire ton âme et te donner une classe."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Et s'il se trompe ?"
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Il se trompe moins que les hommes sur eux-mêmes."
+  }
+ ],
+ "inscription_apres": [
+  {
+   "qui": "Apinga",
+   "texte": "Félicitations, Arnaut. Mage ! Une classe rare."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Un mage sans bâton, c'est juste un rêveur."
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Je n'ai pas pu te renvoyer chez toi. Pardonne-moi."
+  },
+  {
+   "qui": "Apinga",
+   "texte": "La Runeforge des dieux t'est ouverte. Tu iras seul."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Tu ne viens pas ?"
+  },
+  {
+   "qui": "Apinga",
+   "texte": "Là-bas, un maître t'attend. Écoute-le bien."
+  }
+ ],
+ "forge_avant": [
+  {
+   "qui": "Arnaut",
+   "texte": "Des enclumes qui flottent… Il y a quelqu'un ?"
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Baisse la voix. Le métal dort."
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Jomaka. Je forgeais déjà avant que les joueurs arrivent."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Apinga m'envoie. Il me faut un bâton."
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Personne ne reçoit un bâton. On le mérite en le forgeant."
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Dis-moi d'abord : pourquoi veux-tu te battre ?"
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Pour rentrer. Ma mère doit croire que je dors."
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Bien. Mets cette image dans le feu, et frappe."
+  }
+ ],
+ "forge_apres": [
+  {
+   "qui": "Arnaut",
+   "texte": "Il brille… C'est vraiment moi qui ai fait ça ?"
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Oui. Maintenant, apprends la Lance d'aube."
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Ne frappe pas le premier. Attends que l'autre s'élance."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Et s'il est plus rapide que moi ?"
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Celui qui se précipite oublie de se protéger."
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Et souviens-toi : une clé n'ouvre qu'une porte, une fois."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Quelle clé ?"
+  },
+  {
+   "qui": "Jomaka",
+   "texte": "Tu le sauras trop tôt. Va, apprenti."
+  }
+ ],
+ "rencontre_aventuriere": [
+  {
+   "qui": "Arnaut",
+   "texte": "Pardon ! Quelqu'un sait comment rentrer dans le monde réel ?"
+  },
+  {
+   "qui": "Aventurière",
+   "texte": "Rentrer ? L'auberge est au bout de la rue."
+  }
+ ],
+ "rencontre_marchand": [
+  {
+   "qui": "Marchand",
+   "texte": "Le monde quoi ? Achète une potion ou laisse passer."
+  }
+ ],
+ "rencontre_lova": [
+  {
+   "qui": "Arnaut",
+   "texte": "Il y a bien quelqu'un ici qui sait !"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Moins fort. Cette question rend les gens nerveux."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Vous savez quelque chose ?"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Je m'appelle Lova. Et je possède la Clé de Retour."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Un artefact qui fait sortir d'ici ? Donnez-le-moi !"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Rien n'est gratuit. Même dans un monde de rêve."
+  },
+  {
+   "qui": "Lova",
+   "texte": "Une pierre bleue dort dans la grotte. Rapporte-la-moi."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Pourquoi ne pas y aller vous-même ?"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Une vieille blessure. Les grottes et moi, c'est fini."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "La pierre contre la Clé. Promis ?"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Promis. Je t'attendrai à l'entrée."
+  },
+  {
+   "qui": "Lova",
+   "texte": "Dépêche-toi. Quelqu'un… enfin, j'ai assez attendu."
+  }
+ ],
+ "grotte_avant": [
+  {
+   "qui": "Arnaut",
+   "texte": "Ces marques sur les murs… Quelqu'un a compté les jours."
+  },
+  {
+   "qui": "Gardien",
+   "texte": "Plus de mille. Un homme s'arrêtait toujours à ma porte."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Un homme ? Qui ça ?"
+  },
+  {
+   "qui": "Gardien",
+   "texte": "Ses lames me traversaient sans me toucher."
+  },
+  {
+   "qui": "Gardien",
+   "texte": "Toi, petit mage, que viens-tu prendre ?"
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "La pierre. Je veux rentrer chez moi !"
+  },
+  {
+   "qui": "Gardien",
+   "texte": "Alors prouve que ton désir est plus fort que ta peur."
+  }
+ ],
+ "grotte_apres": [
+  {
+   "qui": "Gardien",
+   "texte": "Prends-la. Elle complète ce qui fut brisé."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Brisé ? Qu'est-ce que ça veut dire ?"
+  },
+  {
+   "qui": "Gardien",
+   "texte": "Demande à celui qui t'attend dehors."
+  }
+ ],
+ "verite": [
+  {
+   "qui": "Lova",
+   "texte": "Tu as réussi. Je n'osais plus y croire."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "La Clé d'abord."
+  },
+  {
+   "qui": "Lova",
+   "texte": "Montre-moi la pierre. Juste un instant."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Hé ! Rendez-la-moi !"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Six fragments. Trois ans. Et voici le septième."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Vous n'aviez pas la Clé… Vous êtes un joueur !"
+  },
+  {
+   "qui": "Lova",
+   "texte": "Un Traqueur. Mes lames ne blessent que les joueurs."
+  },
+  {
+   "qui": "Lova",
+   "texte": "J'aurais pu monter en niveau. Je n'ai jamais voulu frapper."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Alors partons ensemble !"
+  },
+  {
+   "qui": "Lova",
+   "texte": "La Clé ne porte qu'une personne, une seule fois."
+  },
+  {
+   "qui": "Lova",
+   "texte": "Ma sœur avait huit ans. Je ne resterai pas un jour de plus."
+  }
+ ],
+ "duel_avant": [
+  {
+   "qui": "Arnaut",
+   "texte": "Moi aussi, quelqu'un m'attend."
+  },
+  {
+   "qui": "Lova",
+   "texte": "Alors lève ton bâton. Et pardonne-moi."
+  }
+ ],
+ "duel_apres": [
+  {
+   "qui": "Lova",
+   "texte": "La Lance d'aube… Tu m'as laissé venir à toi."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Je suis désolé, Lova."
+  },
+  {
+   "qui": "Lova",
+   "texte": "Elle s'appelle Sabine. Dis-lui que je n'ai pas abandonné."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Je la trouverai. Et je reviendrai vous chercher."
+  },
+  {
+   "qui": "Apinga",
+   "texte": "La Clé est prête. Ferme les yeux, Arnaut."
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Veille sur lui, Apinga."
+  }
+ ],
+ "epilogue": [
+  {
+   "qui": "Arnaut",
+   "texte": "Sabine ? J'ai un message de ton grand frère."
+  },
+  {
+   "qui": "Sabine",
+   "texte": "Lova ? Il est vivant ?"
+  },
+  {
+   "qui": "Arnaut",
+   "texte": "Oui. Et je sais comment retourner le voir."
+  }
+ ]
 }

@@ -1,145 +1,76 @@
 extends CanvasLayer
-## Boîte de dialogue globale (autoload « Dialogue »).
-##
-## Usage :
-##   await Dialogue.jouer("id_du_dialogue")        # lit res://dialogues/dialogues.json
-##   await Dialogue.dire("Nom", "Une réplique")    # réplique rapide, sans fichier
-##
-## Les répliques se modifient dans dialogues/dialogues.json, sans toucher au code.
+## Boîte de dialogue. Les textes sont dans dialogues/dialogues.json.
 
-signal dialogue_fini
+signal termine
 
-const FICHIER := "res://dialogues/dialogues.json"
-
-## Vrai pendant qu'un dialogue est affiché : le joueur ne peut pas bouger.
 var actif := false
-
-var _donnees: Dictionary = {}
+var _textes := {}
 var _lignes: Array = []
-var _index := 0
-var _effets: Dictionary = {}
-var _panneau: PanelContainer
-var _label_nom: Label
-var _label_texte: Label
-var _tween: Tween
-
+var _i := 0
+var _boite: Control
+var _nom: Label
+var _texte: Label
+var _portrait: Control
 
 func _ready() -> void:
-	layer = 50
-	_charger()
-	_construire()
-	_panneau.visible = false
+	layer = 20
+	var f := FileAccess.open("res://dialogues/dialogues.json", FileAccess.READ)
+	_textes = JSON.parse_string(f.get_as_text())
+	_boite = Control.new()
+	_boite.visible = false
+	add_child(_boite)
+	var cadre := Art.sprite("ui/boite_dialogue", Vector2(1200, 190), Color(0.06, 0.05, 0.12, 0.93))
+	cadre.position = Vector2(40, 510)
+	_boite.add_child(cadre)
+	_nom = Art.texte("", 26, Color(1, 0.84, 0.45), true)
+	_nom.position = Vector2(270, 525)
+	_boite.add_child(_nom)
+	_texte = Art.texte("", 24)
+	_texte.position = Vector2(270, 572)
+	_texte.size = Vector2(940, 90)
+	_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_boite.add_child(_texte)
+	var aide := Art.texte("Espace / E / clic ▶", 16, Color(0.75, 0.75, 0.85))
+	aide.position = Vector2(1050, 665)
+	_boite.add_child(aide)
 
-
+## Utilisation : await Dialogue.jouer("forge_avant")
 func jouer(id: String) -> void:
-	if not _donnees.has(id):
-		push_warning("Dialogue introuvable : " + id)
-		return
-	var d: Dictionary = _donnees[id]
-	await _jouer_donnees(d.get("nom", ""), d.get("lignes", []), d)
-
-
-func dire(nom: String, texte: String) -> void:
-	await _jouer_donnees(nom, [texte], {})
-
-
-func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
-	if actif or lignes.is_empty():
-		return
+	_lignes = _textes[id]
+	_i = 0
 	actif = true
-	_lignes = lignes
-	_effets = effets
-	_index = 0
-	_label_nom.text = nom
-	_label_nom.visible = nom != ""
-	_panneau.visible = true
-	_afficher_ligne()
-	await dialogue_fini
+	_boite.visible = true
+	_afficher()
+	await termine
 
-
-func _afficher_ligne() -> void:
-	var texte := str(_lignes[_index])
-	_label_texte.text = texte
-	_label_texte.visible_ratio = 0.0
-	if _tween:
-		_tween.kill()
-	_tween = create_tween()
-	_tween.tween_property(_label_texte, "visible_ratio", 1.0, maxf(0.2, texte.length() * 0.02))
-
+func _afficher() -> void:
+	var ligne: Dictionary = _lignes[_i]
+	_nom.text = ligne["qui"]
+	_texte.text = ligne["texte"]
+	_texte.visible_ratio = 0.0
+	create_tween().tween_property(_texte, "visible_ratio", 1.0, _texte.text.length() * 0.015)
+	if _portrait:
+		_portrait.queue_free()
+	var cle: String = ligne["qui"].to_lower().replace("è", "e")
+	var chemin := "persos/" + cle
+	if Art.image("portraits/" + cle):
+		chemin = "portraits/" + cle
+	_portrait = Art.sprite(chemin, Vector2(170, 170), Color(0.25, 0.22, 0.4), ligne["qui"])
+	_portrait.position += Vector2(150, 605)
+	_boite.add_child(_portrait)
 
 func _input(event: InputEvent) -> void:
 	if not actif:
 		return
-	if event.is_action_pressed("interagir"):
-		get_viewport().set_input_as_handled()
-		if _label_texte.visible_ratio < 1.0:
-			_tween.kill()
-			_label_texte.visible_ratio = 1.0
-		else:
-			_index += 1
-			if _index >= _lignes.size():
-				_terminer()
-			else:
-				_afficher_ligne()
-
-
-func _terminer() -> void:
-	_panneau.visible = false
-	actif = false
-	# Effets facultatifs décrits dans le fichier JSON.
-	if _effets.has("pose_drapeau"):
-		GameState.poser_drapeau(str(_effets["pose_drapeau"]))
-	if _effets.has("donne_objet"):
-		GameState.ajouter_objet(str(_effets["donne_objet"]))
-	dialogue_fini.emit()
-
-
-func _charger() -> void:
-	if not FileAccess.file_exists(FICHIER):
-		push_warning("Fichier de dialogues introuvable : " + FICHIER)
+	var clic: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	if not (clic or event.is_action_pressed("agir")):
 		return
-	var fichier := FileAccess.open(FICHIER, FileAccess.READ)
-	var resultat = JSON.parse_string(fichier.get_as_text())
-	if resultat is Dictionary:
-		_donnees = resultat
+	get_viewport().set_input_as_handled()
+	Art.son("dialogue")
+	_i += 1
+	if _i < _lignes.size():
+		_afficher()
 	else:
-		push_error("dialogues.json est invalide : vérifiez les virgules et les guillemets.")
-
-
-func _construire() -> void:
-	_panneau = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("222E76")
-	style.set_corner_radius_all(14)
-	style.set_content_margin_all(18)
-	_panneau.add_theme_stylebox_override("panel", style)
-	add_child(_panneau)
-	_panneau.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_panneau.offset_left = 40
-	_panneau.offset_right = -40
-	_panneau.offset_top = -200
-	_panneau.offset_bottom = -30
-	_panneau.grow_vertical = Control.GROW_DIRECTION_BEGIN
-
-	var boite := VBoxContainer.new()
-	boite.add_theme_constant_override("separation", 6)
-	_panneau.add_child(boite)
-
-	_label_nom = Label.new()
-	_label_nom.add_theme_font_size_override("font_size", 24)
-	_label_nom.add_theme_color_override("font_color", Color("76B729"))
-	boite.add_child(_label_nom)
-
-	_label_texte = Label.new()
-	_label_texte.add_theme_font_size_override("font_size", 26)
-	_label_texte.add_theme_color_override("font_color", Color.WHITE)
-	_label_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label_texte.custom_minimum_size = Vector2(1100, 70)
-	boite.add_child(_label_texte)
-
-	var aide := Label.new()
-	aide.text = "Appuyez sur E, Espace ou Entrée"
-	aide.add_theme_font_size_override("font_size", 16)
-	aide.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
-	aide.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	boite.add_child(aide)
+		actif = false
+		_boite.visible = false
+		termine.emit()

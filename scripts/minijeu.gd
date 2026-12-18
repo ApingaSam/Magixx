@@ -1,66 +1,61 @@
 class_name Minijeu
-extends Node2D
-## Classe de base de tous les minijeux.
-##
-## Contrat : un minijeu est une scène autonome qui hérite de cette classe et
-## appelle terminer(reussi, score) quand la partie est finie.
-## Le reste (enregistrement du résultat, écran de fin, retour au lieu) est géré ici.
-##
-## Pour tester un minijeu seul : ouvrez sa scène et lancez-la avec F6.
+extends Control
+## Classe de base. Un minijeu remplit _demarrer() puis appelle terminer(reussi, score).
 
-signal fini(reussi: bool, score: int)
+signal fini
 
-## Nom utilisé si aucun lieu n'a fixé GameState.minijeu_en_cours (test seul).
-@export var nom_minijeu := "minijeu"
+var titre := ""
+var consigne := ""
+var nom_fond := ""
+var en_jeu := false
+var zone := Node2D.new()
+var info: Label
+var _panneau: Control
 
-var _termine := false
+func _ready() -> void:
+	size = Vector2(1280, 720)
+	add_child(Art.rect(Color(0.05, 0.04, 0.1), Vector2.ZERO, size))
+	if Art.image("fonds/" + nom_fond):
+		add_child(Art.fond(nom_fond, Color.BLACK))
+	add_child(zone)
+	add_child(Art.texte_centre(titre, 24, 40, Color(1, 0.84, 0.45), true))
+	info = Art.texte_centre("", 90, 22)
+	add_child(info)
+	_montrer_panneau(consigne, "Commencer", _lancer)
 
+func _montrer_panneau(message: String, libelle: String, action: Callable) -> void:
+	_panneau = Control.new()
+	add_child(_panneau)
+	_panneau.add_child(Art.rect(Color(0, 0, 0, 0.8), Vector2(240, 210), Vector2(800, 300)))
+	var l := Art.texte(message, 24)
+	l.position = Vector2(280, 240)
+	l.size = Vector2(720, 170)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_panneau.add_child(l)
+	var b := Art.bouton(libelle, Vector2(500, 420))
+	b.pressed.connect(func():
+		_panneau.queue_free()
+		action.call())
+	_panneau.add_child(b)
+	b.grab_focus.call_deferred()
 
-func terminer(reussi: bool, score: int) -> void:
-	if _termine:
+func _lancer() -> void:
+	for enfant in zone.get_children():
+		enfant.queue_free()
+	en_jeu = true
+	_demarrer()
+
+func _demarrer() -> void:
+	pass
+
+func terminer(reussi: bool, score := 0) -> void:
+	if not en_jeu:
 		return
-	_termine = true
-	var nom := GameState.minijeu_en_cours
-	if nom == "":
-		nom = nom_minijeu
-	GameState.enregistrer_minijeu(nom, reussi, score)
-	if reussi and nom == "runeforging":
-		GameState.ajouter_objet("Bâton magique")
-	fini.emit(reussi, score)
-	_afficher_resultat(reussi, score)
-	await get_tree().create_timer(1.6).timeout
-	retour()
-
-
-func retour() -> void:
-	GameState.minijeu_en_cours = ""
-	if GameState.lieu_retour != "":
-		Transition.aller_vers(GameState.lieu_retour)
-	else:
-		get_tree().reload_current_scene()
-
-
-func _afficher_resultat(reussi: bool, score: int) -> void:
-	var couche := CanvasLayer.new()
-	couche.layer = 20
-	add_child(couche)
-	var fond := ColorRect.new()
+	en_jeu = false
+	GameState.drapeaux["score_" + titre] = score
+	Art.son("victoire" if reussi else "defaite")
 	if reussi:
-		fond.color = Color(0.13, 0.18, 0.46, 0.88)
+		_montrer_panneau("Réussi !", "Continuer", func(): fini.emit())
 	else:
-		fond.color = Color(0.45, 0.12, 0.12, 0.88)
-	couche.add_child(fond)
-	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var texte := Label.new()
-	if reussi:
-		texte.text = "Défi réussi !"
-	else:
-		texte.text = "Défi raté…"
-	texte.text += "\nScore : " + str(score)
-	texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	texte.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	texte.add_theme_font_size_override("font_size", 56)
-	texte.add_theme_color_override("font_color", Color.WHITE)
-	couche.add_child(texte)
-	texte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_montrer_panneau("Raté… Reprends ton souffle et recommence.", "Réessayer", _lancer)
